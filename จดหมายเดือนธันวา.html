@@ -1,0 +1,305 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>จดหมายเดือนธันวา</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Itim&display=swap">
+<style>
+/* Layout: one centered letter card; cat + sprout friend on top, ruled paper pages that flip like a notebook below */
+:root{
+  --bg:#ffeef3;
+  --bg2:#ffe0ea;
+  --paper:#fffaf6;
+  --line:#f6cfdb;
+  --ink:#6b3f4f;
+  --soft:#a77486;
+  --pink:#ff8fb0;
+  --pink-deep:#e9628d;
+  --cat:#ffffff;
+  --cat-edge:#e9c9d4;
+  --mint:#e5ff00;
+  --mint-deep:#fde619;
+  --blue:#8fcdf5;
+  --blue-deep:#4f9fd6;
+  --shadow:rgba(180,80,120,.22);
+  --font-body:'Mali','Noto Sans Thai','Tahoma',sans-serif;
+  --font-display:'Itim','Mali','Tahoma',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1822;--bg2:#3a2030;--paper:#3b2733;--line:#55384a;--ink:#ffe6ee;--soft:#d9a9ba;
+    --pink:#ff9bb9;--pink-deep:#ff7aa5;--cat:#fffaf8;--cat-edge:#d9b4c2;--mint:#8fcfb1;--mint-deep:#5fae8a;--shadow:rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1822;--bg2:#3a2030;--paper:#3b2733;--line:#55384a;--ink:#ffe6ee;--soft:#d9a9ba;
+  --pink:#ff9bb9;--pink-deep:#ff7aa5;--cat:#fffaf8;--cat-edge:#d9b4c2;--mint:#8fcfb1;--mint-deep:#5fae8a;--shadow:rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+  background-image:radial-gradient(circle at 20% 0%,var(--bg2),transparent 55%),radial-gradient(circle at 90% 100%,var(--bg2),transparent 50%);
+  background-attachment:fixed;
+  padding-block:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;justify-content:center;
+  overflow-x:hidden;
+}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;width:8px;height:8px;border-radius:50%;background:var(--pink);opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),110vh,0)}}
+
+.card{position:relative;z-index:1;width:100%;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.title{font-family:var(--font-display);text-align:center;font-size:1.5rem;color:var(--pink-deep);margin:4px 0 0;text-wrap:balance}
+
+.scene{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:190px;margin-bottom:-14px;position:relative;z-index:2}
+.scene svg{display:block;overflow:visible}
+.cat{width:190px;height:190px}
+.pal{width:92px;height:120px}
+
+/* cat animation */
+.tail{transform-origin:150px 172px;animation:tail 2.6s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(16deg)}}
+.head{transform-origin:100px 140px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.ear-r{transform-box:fill-box;transform-origin:20% 90%;animation:ear 5s ease-in-out infinite}
+@keyframes ear{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(10deg)}94%{transform:rotate(-4deg)}}
+.paw{transform-origin:128px 168px;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+
+/* sprout friend */
+.pal-all{transform-origin:50% 100%;animation:hop 1.8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-16px) scale(.97,1.04)}80%{transform:translateY(0) scale(1.05,.94)}}
+.pal-arm{transform-box:fill-box;transform-origin:100% 100%;animation:arm 1.8s ease-in-out infinite}
+.pal-arm.r{transform-origin:0% 100%;animation-direction:reverse}
+@keyframes arm{0%,100%{transform:rotate(0)}45%{transform:rotate(-30deg)}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:leaf 1.8s ease-in-out infinite}
+@keyframes leaf{0%,100%{transform:rotate(-6deg)}45%{transform:rotate(14deg)}}
+.cheer .pal-all{animation:hop2 .7s ease-out 1}
+@keyframes hop2{0%{transform:translateY(0)}40%{transform:translateY(-34px) rotate(-8deg)}100%{transform:translateY(0)}}
+
+/* book */
+.book{position:relative;perspective:1400px;display:grid;z-index:1}
+.page{
+  grid-area:1/1;min-width:0;
+  background:
+    linear-gradient(90deg,transparent 41px,var(--pink) 41px,var(--pink) 43px,transparent 43px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 35px,var(--line) 36px),
+    var(--paper);
+  background-position:0 0,0 14px,0 0;
+  border-radius:6px 20px 20px 6px;
+  box-shadow:0 14px 30px var(--shadow),inset 8px 0 14px -10px var(--shadow);
+  padding:34px 22px 22px 58px;
+  min-height:370px;
+  display:flex;flex-direction:column;justify-content:center;
+  transform-origin:left center;
+  transition:transform .75s cubic-bezier(.5,.1,.2,1),opacity .5s ease .1s;
+  backface-visibility:hidden;
+  cursor:pointer;
+  font-size:1.08rem;line-height:36px;
+}
+.page p{margin:0}
+.page p+p{margin-top:36px}
+.page.past{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.page.future{transform:translateX(18px) scale(.98);opacity:0;pointer-events:none}
+.page::after{content:"";position:absolute;right:-1px;bottom:-1px;width:30px;height:30px;border-radius:0 0 20px 0;background:linear-gradient(135deg,transparent 50%,var(--bg2) 50%);opacity:.9}
+.hand{font-family:var(--font-display);font-size:1.5rem;line-height:1.5;color:var(--pink-deep);text-wrap:balance}
+.cover,.end{align-items:center;text-align:center;padding-left:34px;padding-right:34px;background-image:none;background-color:var(--paper)}
+.cover .big{font-family:var(--font-display);font-size:2.3rem;line-height:1.35;color:var(--pink-deep);text-wrap:balance;margin:0}
+.cover .small,.end .small{color:var(--soft);font-size:.95rem;line-height:1.6;margin-top:14px}
+.tapme{display:inline-block;margin-top:22px;padding:8px 18px;border-radius:99px;background:var(--pink);color:#fff;font-family:var(--font-display);font-size:1.1rem;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.sig{margin-top:8px;color:var(--soft);font-size:.95rem}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;z-index:1}
+.btn{
+  font:inherit;font-family:var(--font-display);font-size:1.05rem;color:#fff;background:var(--pink-deep);
+  border:0;border-radius:99px;padding:10px 20px;min-width:104px;cursor:pointer;box-shadow:0 6px 14px var(--shadow);
+}
+.btn.ghost{background:var(--paper);color:var(--pink-deep);box-shadow:0 4px 10px var(--shadow)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.btn:focus-visible,.page:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dots b{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}
+.dots b.on{background:var(--pink-deep);transform:scale(1.35)}
+
+@media (max-width:380px){
+  .scene{height:165px}.cat{width:160px;height:160px}.pal{width:80px;height:104px}
+  .page{font-size:1rem;padding-left:54px;padding-right:16px}
+  .btn{min-width:88px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+  .snow{display:none}
+}
+</style>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main class="card">
+  <h1 class="title">ธันวาคมมาแล้วนะ</h1>
+
+  <div class="scene" id="scene" aria-hidden="true">
+    <!-- white cat with pink bow -->
+    <svg class="cat" viewBox="0 0 200 200">
+      <g class="tail"><path d="M148 176 C185 176 192 140 176 118" fill="none" stroke="var(--cat-edge)" stroke-width="16" stroke-linecap="round"/><path d="M148 176 C185 176 192 140 176 118" fill="none" stroke="var(--cat)" stroke-width="12" stroke-linecap="round"/></g>
+      <ellipse cx="100" cy="152" rx="52" ry="42" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3"/>
+      <ellipse cx="80" cy="190" rx="16" ry="9" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3"/>
+      <g class="paw"><ellipse cx="128" cy="176" rx="9" ry="16" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3"/><circle cx="128" cy="168" r="3" fill="var(--pink)"/></g>
+      <g class="head">
+        <polygon points="58,66 56,28 90,52" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="65,58 64,40 80,52" fill="var(--pink)" opacity=".7"/>
+        <g class="ear-r"><polygon points="142,66 144,28 110,52" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="135,58 136,40 120,52" fill="var(--pink)" opacity=".7"/></g>
+        <circle cx="100" cy="96" r="46" fill="var(--cat)" stroke="var(--cat-edge)" stroke-width="3"/>
+        <ellipse class="eye" cx="82" cy="98" rx="4.5" ry="6" fill="#4a2c38"/>
+        <ellipse class="eye" cx="118" cy="98" rx="4.5" ry="6" fill="#4a2c38"/>
+        <circle cx="84" cy="95" r="1.6" fill="#fff"/><circle cx="120" cy="95" r="1.6" fill="#fff"/>
+        <ellipse cx="68" cy="112" rx="8" ry="5" fill="var(--pink)" opacity=".5"/>
+        <ellipse cx="132" cy="112" rx="8" ry="5" fill="var(--pink)" opacity=".5"/>
+        <path d="M95 107 h10 l-5 6 z" fill="var(--pink-deep)"/>
+        <path d="M100 113 q-5 7 -11 3 M100 113 q5 7 11 3" fill="none" stroke="#4a2c38" stroke-width="2" stroke-linecap="round"/>
+        <path d="M52 104 l-16 -3 M52 112 l-16 4 M148 104 l16 -3 M148 112 l16 4" stroke="var(--cat-edge)" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(132 54) rotate(14)">
+          <path d="M0 0 L-22 -13 Q-26 0 -22 13 Z" fill="var(--pink)"/>
+          <path d="M0 0 L22 -13 Q26 0 22 13 Z" fill="var(--pink)"/>
+          <circle r="6" fill="var(--pink-deep)"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- original little sprout friend -->
+    <svg class="pal" viewBox="0 0 100 130">
+      <g class="pal-all">
+        <g class="leaf"><path d="M50 30 C50 16 50 12 50 8" stroke="var(--mint-deep)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M50 12 C62 0 78 6 76 16 C66 20 56 18 50 12 Z" fill="var(--mint-deep)"/>
+        <path d="M50 14 C40 4 28 8 28 16 C36 20 44 19 50 14 Z" fill="var(--mint)"/></g>
+        <path d="M18 78 C18 48 34 30 50 30 C66 30 82 48 82 78 C82 108 70 122 50 122 C30 122 18 108 18 78 Z" fill="var(--mint)" stroke="var(--mint-deep)" stroke-width="3"/>
+        <path d="M19.6 98 L80.4 98 C81 112 70 122 50 122 C30 122 19 112 19.6 98 Z" fill="var(--blue)" stroke="var(--blue-deep)" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="37" y="95" width="26" height="19" rx="4" fill="var(--blue)" stroke="var(--blue-deep)" stroke-width="2.5"/>
+        <path d="M38 96 L23 89 M62 96 L77 89" stroke="var(--blue-deep)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="38" cy="98" r="2.4" fill="var(--paper)"/><circle cx="62" cy="98" r="2.4" fill="var(--paper)"/>
+        <path d="M50 104 c-3-3-7 0-4 3 l4 4 l4-4 c3-3-1-6-4-3z" fill="var(--pink)"/>
+        <g class="pal-arm"><path d="M20 84 q-12 -4 -14 -16" stroke="var(--mint-deep)" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+        <g class="pal-arm r"><path d="M80 84 q12 -4 14 -16" stroke="var(--mint-deep)" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+        <circle class="eye" cx="39" cy="70" r="4.5" fill="#3d5a4b"/>
+        <circle class="eye" cx="61" cy="70" r="4.5" fill="#3d5a4b"/>
+        <circle cx="40.5" cy="68.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="68.5" r="1.4" fill="#fff"/>
+        <g fill="#ffffff" fill-opacity=".3" stroke="#3d5a4b" stroke-width="2.4"><circle cx="39" cy="70" r="9.5"/><circle cx="61" cy="70" r="9.5"/></g>
+        <path d="M48.5 70 h3 M29.5 69 l-9 -2 M70.5 69 l9 -2" stroke="#3d5a4b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="30" cy="82" rx="6" ry="4" fill="var(--pink)" opacity=".6"/>
+        <ellipse cx="70" cy="82" rx="6" ry="4" fill="var(--pink)" opacity=".6"/>
+        <path d="M44 84 q6 8 12 0" fill="none" stroke="#3d5a4b" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="38" cy="124" rx="9" ry="4" fill="var(--mint-deep)"/><ellipse cx="62" cy="124" rx="9" ry="4" fill="var(--mint-deep)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="book" id="book">
+    <section class="page cover" tabindex="0" aria-label="หน้าปก">
+      <p class="big">ถึงคนดี<br>ธันวาคมมาแล้วนะ</p>
+      <p class="small">มีของเล็กๆ มาฝากก่อนเริ่มเดือนใหม่</p>
+      <span class="tapme">แตะเพื่อเปิดอ่าน</span>
+    </section>
+
+    <section class="page" tabindex="0">
+      <p class="hand">เข้าสู่เดือนธันวาแล้วนะพูดกันนน 😸</p>
+      <p>เผลอแป๊บเดียวก็จะหมดปีแล้ว ขอให้เดือนสุดท้ายของปีเป็นเดือนที่ดีสำหรับเธอนะ</p>
+    </section>
+
+    <section class="page" tabindex="0">
+      <p>ขอให้มีความสุขเยอะๆ เจอแต่สิ่งดีๆ มีแต่เรื่องที่ทำให้ยิ้มได้ตลอดทั้งเดือนน้า</p>
+    </section>
+
+    <section class="page" tabindex="0">
+      <p>ถ้ามีเรื่องอะไรที่กำลังตั้งใจทำอยู่ ก็ขอให้มันออกมาสำเร็จอย่างที่หวัง</p>
+      <p>ดูแลตัวเองดีๆด้วย กินข้าวให้ตรงเวลา พักผ่อนเยอะๆ อย่าทำงานเยอะจนลืมดูแลตัวเองล่ะ 😤</p>
+    </section>
+
+    <section class="page" tabindex="0">
+      <p>เค้าไม่รู้ว่าช่วงนี้เธอเป็นยังไงบ้าง แต่หวังว่าทุกอย่างจะผ่านไปด้วยดีนะ</p>
+      <p>เป็นห่วงเสมอคับคนดี 😸</p>
+    </section>
+
+    <section class="page" tabindex="0">
+      <p>ขอให้ธันวาปีนี้เป็นเดือนที่อบอุ่นและใจดีกับเธอมากๆ</p>
+    </section>
+
+    <section class="page end" tabindex="0">
+      <p class="hand" style="font-size:1.5rem">จริงๆก็อยากถามด้วยว่า<br>เธอเป็นยังไงบ้าง สบายดีมั้ย</p>
+      <p class="small" style="font-size:1.05rem">ถ้าอยากเล่าให้ฟัง ตอบหาเค้าในแชทได้เลยนะ<br>ตังๆรออยู่ตรงนี้<br>ขอให้เดือนนี้เจอแต่สิ่งดีๆนะ</p>
+      <span class="tapme" id="again">อ่านอีกรอบ</span>
+    </section>
+  </div>
+
+  <nav class="nav" aria-label="เปลี่ยนหน้า">
+    <button class="btn ghost" id="prev" type="button">ย้อนกลับ</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="btn" id="next" type="button">ถัดไป</button>
+  </nav>
+</main>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var dots=document.getElementById('dots');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var scene=document.getElementById('scene');
+  var i=0;
+
+  pages.forEach(function(){var b=document.createElement('b');dots.appendChild(b)});
+
+  function render(){
+    pages.forEach(function(p,n){
+      p.classList.toggle('past',n<i);
+      p.classList.toggle('future',n>i);
+      p.style.zIndex=n<=i?n:0;
+      p.setAttribute('aria-hidden',n===i?'false':'true');
+      p.tabIndex=n===i?0:-1;
+    });
+    [].forEach.call(dots.children,function(d,n){d.classList.toggle('on',n===i)});
+    prev.disabled=i===0;
+    next.textContent=i===0?'เปิดอ่าน':(i===pages.length-1?'อ่านอีกรอบ':'ถัดไป');
+    scene.classList.remove('cheer');void scene.offsetWidth;scene.classList.add('cheer');
+  }
+  function go(n){
+    if(n<0)n=0;
+    if(n>=pages.length)n=0;
+    i=n;render();
+  }
+  next.addEventListener('click',function(){go(i+1)});
+  prev.addEventListener('click',function(){go(i-1)});
+  document.getElementById('again').addEventListener('click',function(e){e.stopPropagation();go(0)});
+  pages.forEach(function(p,n){
+    p.addEventListener('click',function(){if(n===i&&n<pages.length-1)go(i+1)});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1)}
+    if(e.key==='ArrowLeft')go(i-1);
+  });
+  var sx=null;
+  document.getElementById('book').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  document.getElementById('book').addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(dx<-40&&i<pages.length-1)go(i+1);
+    else if(dx>40)go(i-1);
+  },{passive:true});
+
+  var snow=document.getElementById('snow');
+  for(var k=0;k<16;k++){
+    var s=document.createElement('i');
+    var size=5+Math.random()*7;
+    s.style.cssText='left:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+(Math.random()*14)+'s;--dx:'+(Math.random()*60-30)+'px';
+    snow.appendChild(s);
+  }
+  render();
+})();
+</script>
+
+</body></html>
